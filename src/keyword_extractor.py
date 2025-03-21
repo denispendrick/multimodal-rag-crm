@@ -1,4 +1,4 @@
-"""Keyword extraction for CRM documents"""
+"""Enhanced keyword extraction for CRM documents"""
 from langchain.chains import LLMChain
 from langchain.prompts import PromptTemplate
 
@@ -7,13 +7,8 @@ class KeywordExtractor:
         self.llm = llm
         self.keyword_prompt = PromptTemplate(
             input_variables=["text"],
-            template="Extract keywords from: {text}"
+            template="""Extract keywords from CRM text.
+            Focus on: customers, products, issues.
+            Text: {text}
+            Keywords:"""
         )
-    
-    def extract_keywords(self, text):
-        """Extract keywords from text"""
-        return []
-    
-    def extract_entities(self, text):
-        """Extract entities for graph"""
-        return {}
